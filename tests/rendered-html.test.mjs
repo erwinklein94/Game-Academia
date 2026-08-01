@@ -53,6 +53,12 @@ test("remove o starter e mantém os recursos de publicação", async () => {
   assert.match(page, /handlePhotoChange/);
   assert.match(page, /setBodyType/);
   assert.match(page, /setActiveSport/);
+  assert.match(page, /vertice:sports:v1/);
+  assert.match(page, /window\.localStorage\.setItem/);
+  assert.match(page, /function saveSport/);
+  assert.match(page, /function deleteSport/);
+  assert.match(page, /function saveRecord/);
+  assert.match(page, /function deleteRecord/);
   assert.match(layout, /Vértice — Seu progresso tem identidade/);
   assert.match(layout, /Game-Academia\/og\.png/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton/);

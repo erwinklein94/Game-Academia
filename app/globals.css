@@ -1056,6 +1056,53 @@ a {
   text-transform: uppercase;
 }
 
+.achievements-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.achievements-intro .section-copy {
+  margin: 0;
+}
+
+.achievements-intro > span {
+  color: #626263;
+  font-family: "Courier New", monospace;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.primary-action,
+.records-actions button,
+.empty-records button {
+  padding: 11px 14px;
+  border: 1px solid var(--white);
+  background: var(--white);
+  color: var(--black);
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.primary-action:hover,
+.primary-action:focus-visible,
+.records-actions button:hover,
+.records-actions button:focus-visible,
+.empty-records button:hover,
+.empty-records button:focus-visible {
+  background: var(--accent);
+  color: var(--black);
+  outline: none;
+}
+
 .sport-tabs {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1064,25 +1111,17 @@ a {
   border-left: 1px solid var(--line);
 }
 
-.sport-tabs button {
+.sport-tab {
   --sport-accent: #fff;
   position: relative;
-  display: grid;
   min-height: 112px;
-  grid-template-columns: 40px 1fr auto;
-  gap: 13px;
-  align-items: center;
-  padding: 18px;
-  border: 0;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   background: #0d0d0e;
   color: #727272;
-  cursor: pointer;
-  text-align: left;
 }
 
-.sport-tabs button::after {
+.sport-tab::after {
   position: absolute;
   right: 0;
   bottom: -1px;
@@ -1092,17 +1131,37 @@ a {
   background: transparent;
 }
 
-.sport-tabs button.active {
+.sport-tab.active {
   background: #141415;
   color: var(--white);
 }
 
-.sport-tabs button.active::after {
+.sport-tab.active::after {
   background: var(--sport-accent);
   box-shadow: 0 0 13px color-mix(in srgb, var(--sport-accent) 55%, transparent);
 }
 
-.sport-tabs button > span:first-child {
+.sport-select {
+  display: grid;
+  width: 100%;
+  min-height: 112px;
+  grid-template-columns: 40px 1fr;
+  gap: 13px;
+  align-items: center;
+  padding: 18px 18px 38px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.sport-select:focus-visible {
+  outline: 1px solid var(--sport-accent);
+  outline-offset: -4px;
+}
+
+.sport-select > span:first-child {
   display: grid;
   width: 38px;
   height: 38px;
@@ -1113,12 +1172,12 @@ a {
   font-weight: 800;
 }
 
-.sport-tabs button.active > span:first-child {
+.sport-tab.active .sport-select > span:first-child {
   border-color: var(--sport-accent);
   color: var(--sport-accent);
 }
 
-.sport-tabs button > span:nth-child(2) {
+.sport-select > span:nth-child(2) {
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -1137,9 +1196,41 @@ a {
   letter-spacing: 0.1em;
 }
 
-.sport-tabs i {
-  font-size: 12px;
-  font-style: normal;
+.sport-tab-tools {
+  position: absolute;
+  right: 12px;
+  bottom: 9px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sport-tab-tools button,
+.record-tools button {
+  padding: 3px 6px;
+  border: 0;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+  font-family: "Courier New", monospace;
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sport-tab-tools button:last-child,
+.record-tools button:last-child {
+  font-size: 13px;
+}
+
+.sport-tab-tools button:hover,
+.sport-tab-tools button:focus-visible,
+.record-tools button:hover,
+.record-tools button:focus-visible {
+  color: var(--white);
+  outline: none;
 }
 
 .records-head {
@@ -1178,12 +1269,20 @@ a {
   text-transform: uppercase;
 }
 
-.records-head > span {
+.records-actions > span {
   color: #656566;
   font-family: "Courier New", monospace;
   font-size: 8px;
   font-weight: 700;
   letter-spacing: 0.1em;
+}
+
+.records-actions {
+  justify-content: flex-end;
+}
+
+.records-actions button {
+  padding: 9px 12px;
 }
 
 .records-grid {
@@ -1201,7 +1300,7 @@ a {
   transition: background 180ms ease, transform 180ms ease;
 }
 
-.record-card:first-child {
+.record-card:nth-child(4n + 1) {
   border-left: 1px solid var(--line);
 }
 
@@ -1224,6 +1323,16 @@ a {
 
 .record-top span:first-child {
   color: #aaa;
+}
+
+.record-tools {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.record-tools button {
+  margin-top: -4px;
 }
 
 .record-card h4 {
@@ -1262,6 +1371,37 @@ a {
 
 .record-date time {
   color: #9c9c9d;
+}
+
+.empty-records {
+  grid-column: 1 / -1;
+  display: flex;
+  min-height: 280px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: #0e0e0f;
+  text-align: center;
+}
+
+.empty-records > span {
+  color: var(--accent);
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+}
+
+.empty-records h4 {
+  margin: 14px 0 7px;
+  font-size: 18px;
+  text-transform: uppercase;
+}
+
+.empty-records p {
+  margin: 0 0 20px;
+  color: #6e6e6f;
+  font-size: 10px;
 }
 
 .milestone-banner {
@@ -1472,6 +1612,97 @@ a {
   color: var(--black);
 }
 
+.editor-modal {
+  width: min(680px, 100%);
+}
+
+.compact-fields {
+  grid-template-columns: 1.25fr 0.75fr 1.2fr;
+}
+
+.color-field > span {
+  display: flex;
+  min-height: 45px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 11px;
+  border: 1px solid #303031;
+  background: #0a0a0b;
+  color: #b1b1b1;
+}
+
+.profile-modal .color-field input[type="color"] {
+  width: 29px;
+  height: 29px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.progress-field {
+  position: relative;
+}
+
+.progress-field output {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--white);
+}
+
+.profile-modal .progress-field input[type="range"] {
+  width: 100%;
+  height: 3px;
+  padding: 0;
+  margin-top: 21px;
+  border: 0;
+  appearance: none;
+  background: linear-gradient(
+    to right,
+    var(--range-color) 0 var(--range-progress),
+    #303031 var(--range-progress) 100%
+  );
+  cursor: pointer;
+}
+
+.profile-modal .progress-field input[type="range"]::-webkit-slider-thumb {
+  width: 15px;
+  height: 15px;
+  border: 3px solid var(--black);
+  border-radius: 50%;
+  appearance: none;
+  background: var(--range-color);
+  box-shadow: 0 0 0 1px #777;
+}
+
+.form-error {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 1px solid #713d3d;
+  background: #241313;
+  color: #ffaaaa;
+  font-size: 10px;
+}
+
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 30;
+  max-width: min(360px, calc(100vw - 48px));
+  padding: 14px 17px;
+  border: 1px solid var(--accent);
+  background: #101011;
+  color: var(--white);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  font-family: "Courier New", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
 @media (max-width: 980px) {
   :root {
     --shell: min(100% - 36px, 820px);
@@ -1532,7 +1763,7 @@ a {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .record-card:nth-child(3) {
+  .record-card:nth-child(odd) {
     border-left: 1px solid var(--line);
   }
 }
@@ -1650,8 +1881,19 @@ a {
     margin-bottom: 47px;
   }
 
-  .sport-tabs button {
+  .sport-select {
     min-height: 84px;
+  }
+
+  .records-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .records-actions {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .records-grid {
@@ -1659,7 +1901,7 @@ a {
   }
 
   .record-card,
-  .record-card:nth-child(3) {
+  .record-card:nth-child(n) {
     min-height: 270px;
     border-left: 1px solid var(--line);
   }
@@ -1699,6 +1941,13 @@ a {
 
   .profile-modal {
     padding: 21px;
+  }
+
+  .toast {
+    right: 14px;
+    bottom: 14px;
+    left: 14px;
+    max-width: none;
   }
 }
 
